@@ -1,0 +1,39 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="glass-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/pages/history"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detail Keputusan</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" *ngIf="result">
+  <div class="detail-container">
+    <div class="result-card fade-in">
+      <ion-card class="modern-card winner-highlight">
+        <p class="label">Pilihan Terpilih:</p>
+        <h1>{{result.winner.name}}</h1>
+        <p class="date">{{result.date | date:'EEEE, dd MMMM yyyy, HH:mm'}}</p>
+      </ion-card>
+    </div>
+
+    <div class="options-list fade-in">
+      <h3>Daftar Pilihan:</h3>
+      <ion-card class="modern-card">
+        <ion-list lines="inset">
+          <ion-item *ngFor="let opt of result.options">
+            <ion-label>
+              <h2>{{opt.name}}</h2>
+              <p>Bobot: {{opt.weight || '-'}}</p>
+            </ion-label>
+            <ion-icon *ngIf="opt.name === result.winner.name" slot="end" name="checkmark-circle" color="success"></ion-icon>
+          </ion-item>
+        </ion-list>
+      </ion-card>
+    </div>
+
+    <div class="action-section fade-in">
+      <ion-button expand="block" fill="clear" (click)="goBack()">Kembali</ion-button>
+    </div>
+  </div>
+</ion-content>

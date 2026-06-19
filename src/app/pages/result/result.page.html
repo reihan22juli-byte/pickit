@@ -1,0 +1,42 @@
+<ion-content [fullscreen]="true" class="mesh-gradient">
+  <div class="result-container">
+    
+    <!-- Thinking State -->
+    <div *ngIf="isLoading" class="loading-section fade-in">
+      <div class="magic-sphere">
+        <div class="inner-glow"></div>
+        <div class="orbit"></div>
+      </div>
+      <h2>Memikirkan Masa Depanmu...</h2>
+      <p>PickIt! sedang memproses peluang terbaik.</p>
+    </div>
+
+    <!-- Winner State -->
+    <div *ngIf="!isLoading && winner" class="winner-section">
+      <div class="confetti-container">
+        <div class="confetti" *ngFor="let c of [1,2,3,4,5,6,7,8,9,10]"></div>
+      </div>
+
+      <div class="winner-content scale-in">
+        <ion-icon name="trophy" class="trophy-icon"></ion-icon>
+        <p class="winner-label">HASIL TERBAIK:</p>
+        
+        <div class="winner-card winner-glow">
+          <h1>{{winner.name}}</h1>
+        </div>
+
+        <div class="button-group fade-in">
+          <ion-button expand="block" (click)="ulangi()" class="action-btn retry">
+            <ion-icon slot="start" name="refresh-outline"></ion-icon>
+            COBA LAGI
+          </ion-button>
+          <ion-button expand="block" (click)="kembali()" class="action-btn back">
+            <ion-icon slot="start" name="home-outline"></ion-icon>
+            KEMBALI KE HOME
+          </ion-button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

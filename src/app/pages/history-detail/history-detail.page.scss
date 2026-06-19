@@ -1,0 +1,62 @@
+.detail-container {
+  padding: 20px;
+}
+
+.winner-highlight {
+  padding: 30px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
+  border: 2px solid var(--ion-color-secondary);
+  
+  .label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  
+  h1 {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--ion-color-primary);
+    margin-bottom: 15px;
+  }
+  
+  .date {
+    font-size: 13px;
+    color: var(--ion-color-medium);
+  }
+}
+
+.options-list {
+  margin-top: 30px;
+  
+  h3 {
+    font-weight: 700;
+    font-size: 18px;
+    margin-left: 5px;
+    margin-bottom: 15px;
+    color: var(--ion-color-dark);
+  }
+  
+  ion-list {
+    padding: 0;
+  }
+  
+  ion-item {
+    --padding-start: 16px;
+    --inner-padding-end: 16px;
+    
+    h2 {
+      font-weight: 600;
+      font-size: 16px;
+    }
+  }
+}
+
+.action-section {
+  margin-top: 30px;
+  text-align: center;
+}

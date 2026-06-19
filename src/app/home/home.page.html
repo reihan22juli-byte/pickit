@@ -1,0 +1,118 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="glass-toolbar">
+    <ion-title>PickIt!</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="showHelp()">
+        <ion-icon slot="icon-only" name="help-circle-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="goToHistory()">
+        <ion-icon slot="icon-only" name="time-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="mesh-gradient">
+  <div class="header-section fade-in">
+    <h1>Mau pilih apa hari ini?</h1>
+    <p>Masukkan pilihanmu dan biarkan PickIt! yang menentukan.</p>
+  </div>
+
+  <div class="options-container fade-in">
+    <div *ngFor="let opt of options; let i = index" class="option-item scale-in" [style.animation-delay]="i * 0.1 + 's'">
+      <div class="item-header">
+        <div class="number-badge">{{i + 1}}</div>
+        <div class="item-title">Pilihan {{i + 1}}</div>
+        <ion-button fill="clear" color="danger" (click)="removeOption(i)" class="delete-btn">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </div>
+
+      <ion-card class="modern-card">
+        <div class="card-content">
+          <div class="input-wrapper">
+            <ion-input [(ngModel)]="opt.name" placeholder="Masukan nama pilihan... (misal: Bakso)" class="custom-input"></ion-input>
+          </div>
+          
+          <div class="weight-section">
+            <div class="weight-header">
+              <div class="weight-label">Bobot Peluang</div>
+              <div class="weight-value" [class.high]="opt.weight! > 7">
+                <ion-icon [name]="opt.weight! > 7 ? 'flame' : 'star'"></ion-icon>
+                {{opt.weight}}
+              </div>
+            </div>
+            <ion-range min="1" max="10" step="1" [(ngModel)]="opt.weight" class="custom-range"></ion-range>
+          </div>
+        </div>
+      </ion-card>
+    </div>
+
+    <div class="add-button-container">
+      <ion-button expand="block" fill="outline" (click)="addOption()" class="add-btn">
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        TAMBAH PILIHAN BARU
+      </ion-button>
+    </div>
+
+    <div class="info-section">
+      <div class="info-icon">
+        <ion-icon name="bulb-outline"></ion-icon>
+      </div>
+      <div class="info-text">
+        Pilihan dengan <b>Bobot</b> lebih besar memiliki peluang lebih tinggi untuk terpilih.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-button">
+    <ion-button expand="block" (click)="pilihSekarang()" class="floating-button main-btn" color="primary">
+      PILIH SEKARANG
+    </ion-button>
+  </div>
+
+  <!-- Help Modal -->
+  <ion-modal #helpModal [isOpen]="isHelpModalOpen" (didDismiss)="isHelpModalOpen = false">
+    <ng-template>
+      <ion-header class="ion-no-border">
+        <ion-toolbar class="glass-toolbar">
+          <ion-title>Panduan PickIt!</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="isHelpModalOpen = false" color="primary">Selesai</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content class="ion-padding mesh-gradient">
+        <div class="help-modal-content fade-in">
+          <div class="help-step">
+            <div class="step-icon">1</div>
+            <div class="step-text">
+              <h3>Tambah Pilihan</h3>
+              <p>Masukkan minimal 2 opsi yang ingin Anda pilih hari ini.</p>
+            </div>
+          </div>
+          
+          <div class="help-step">
+            <div class="step-icon">2</div>
+            <div class="step-text">
+              <h3>Atur Bobot</h3>
+              <p>Berikan nilai lebih tinggi pada pilihan yang lebih Anda inginkan. Semakin besar bobot, semakin besar peluangnya terpilih!</p>
+            </div>
+          </div>
+
+          <div class="help-step">
+            <div class="step-icon">3</div>
+            <div class="step-text">
+              <h3>Pilih Sekarang</h3>
+              <p>Tekan tombol biru besar dan biarkan sistem kami memilih secara adil untuk Anda.</p>
+            </div>
+          </div>
+
+          <div class="help-footer">
+            <ion-button expand="block" (click)="isHelpModalOpen = false" class="floating-button">MENGERTI!</ion-button>
+          </div>
+        </div>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

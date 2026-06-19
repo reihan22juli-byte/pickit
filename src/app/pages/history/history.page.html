@@ -1,0 +1,36 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="glass-toolbar">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Riwayat Keputusan</ion-title>
+    <ion-buttons slot="end" *ngIf="history.length > 0">
+      <ion-button (click)="clearHistory()" color="danger">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="history.length === 0" class="empty-state fade-in">
+    <ion-icon name="journal-outline"></ion-icon>
+    <h3>Belum ada riwayat</h3>
+    <p>Keputusan pertamamu akan muncul di sini.</p>
+    <ion-button fill="clear" (click)="goBack()">Mulai Pilih</ion-button>
+  </div>
+
+  <div class="history-list">
+    <div *ngFor="let item of history; let i = index" class="history-item scale-in" [style.animation-delay]="i * 0.05 + 's'" (click)="viewDetail(item.id)">
+      <ion-card class="modern-card">
+        <ion-item lines="none" detail="true" class="ion-no-padding">
+          <ion-label>
+            <p class="date">{{item.date | date:'dd MMM yyyy, HH:mm'}}</p>
+            <h2 class="winner-name">{{item.winner.name}}</h2>
+            <p class="options-count">{{item.options.length}} pilihan</p>
+          </ion-label>
+        </ion-item>
+      </ion-card>
+    </div>
+  </div>
+</ion-content>

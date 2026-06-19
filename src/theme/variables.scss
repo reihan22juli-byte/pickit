@@ -1,0 +1,98 @@
+/**
+ * Ionic CSS Variables
+ * -----------------------------------------------------
+ * For more information, please see:
+ * https://ionicframework.com/docs/theming/
+ */
+
+:root {
+  /** primary **/
+  --ion-color-primary: #4e92ff;
+  --ion-color-primary-rgb: 78, 146, 255;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #4580e0;
+  --ion-color-primary-tint: #609dff;
+
+  /** secondary **/
+  --ion-color-secondary: #87e1ff;
+  --ion-color-secondary-rgb: 135, 225, 255;
+  --ion-color-secondary-contrast: #000000;
+  --ion-color-secondary-contrast-rgb: 0, 0, 0;
+  --ion-color-secondary-shade: #77c6e0;
+  --ion-color-secondary-tint: #93e4ff;
+
+  /** tertiary **/
+  --ion-color-tertiary: #52de97;
+  --ion-color-tertiary-rgb: 82, 222, 151;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #48c385;
+  --ion-color-tertiary-tint: #63e1a1;
+
+  /** success **/
+  --ion-color-success: #2dd36f;
+  --ion-color-success-rgb: 45, 211, 111;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #28ba62;
+  --ion-color-success-tint: #42d77d;
+
+  /** warning **/
+  --ion-color-warning: #ffc409;
+  --ion-color-warning-rgb: 255, 196, 9;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #e0ad08;
+  --ion-color-warning-tint: #ffca22;
+
+  /** danger **/
+  --ion-color-danger: #ff5e5e;
+  --ion-color-danger-rgb: 255, 94, 94;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #e05353;
+  --ion-color-danger-tint: #ff6e6e;
+
+  /** dark **/
+  --ion-color-dark: #2c3e50;
+  --ion-color-dark-rgb: 44, 62, 80;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #273746;
+  --ion-color-dark-tint: #415162;
+
+  /** medium **/
+  --ion-color-medium: #95a5a6;
+  --ion-color-medium-rgb: 149, 165, 166;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #839192;
+  --ion-color-medium-tint: #a0aeb0;
+
+  /** light **/
+  --ion-color-light: #f8faff;
+  --ion-color-light-rgb: 248, 250, 255;
+  --ion-color-light-contrast: #000000;
+  --ion-color-light-contrast-rgb: 0, 0, 0;
+  --ion-color-light-shade: #dadee0;
+  --ion-color-light-tint: #f9fbff;
+
+  /** custom background **/
+  --ion-background-color: #f0f9ff;
+  --ion-background-color-rgb: 240, 249, 255;
+
+  --ion-text-color: #2c3e50;
+  --ion-text-color-rgb: 44, 62, 80;
+
+  --ion-card-background: #ffffff;
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-color: #4e92ff;
+
+  --ion-item-background: transparent;
+}
+
+@media (prefers-color-scheme: dark) {
+  /* We will keep the light theme for this specific app as requested (Background: #fff9d0) */
+  /* But we can define some dark variables if needed for specific components */
+}
